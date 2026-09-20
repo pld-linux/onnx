@@ -1,0 +1,14 @@
+Export everything from the shared libonnx: consumers such as onnxruntime (and onnx's
+own C++ tests) use internals beyond the ONNX_API surface, which upstream only supports
+through a static libonnx.
+
+--- onnx-1.22.0/CMakeLists.txt.orig	2026-06-15 13:54:54.000000000 +0200
++++ onnx-1.22.0/CMakeLists.txt	2026-09-20 22:32:58.678541613 +0200
+@@ -517,7 +517,6 @@
+ add_library(onnx $<TARGET_OBJECTS:onnx_proto>)
+ add_subdirectory(onnx)
+ add_dependencies(onnx onnx_proto)
+-set_target_properties(onnx PROPERTIES CXX_VISIBILITY_PRESET hidden)
+ add_onnx_global_defines(onnx)
+ 
+ if(ONNX_BUILD_PYTHON)

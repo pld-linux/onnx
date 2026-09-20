@@ -6,13 +6,14 @@ Summary:	ONNX - Open Neural Network Exchange
 Summary(pl.UTF-8):	ONNX - Open Neural Network Exchange
 Name:		onnx
 Version:	1.22.0
-Release:	1
+Release:	2
 License:	Apache v2.0
 Group:		Libraries
 #Source0Download: https://github.com/onnx/onnx/releases
 Source0:	https://github.com/onnx/onnx/archive/v%{version}/%{name}-%{version}.tar.gz
 # Source0-md5:	bb6a698aa7666662cac675d15922fd33
 Patch0:		%{name}-soversion.patch
+Patch1:		%{name}-default-visibility.patch
 URL:		https://onnx.ai/
 BuildRequires:	cmake >= 3.26
 BuildRequires:	libstdc++-devel >= 6:7
@@ -58,31 +59,22 @@ Pliki nagłówkowe biblioteki ONNX.
 %prep
 %setup -q
 %patch -P0 -p1
+%patch -P1 -p1
 
 %build
-%if %{with tests}
-# tests link library internals, which the hidden-visibility shared libonnx does not export
-%cmake -B build-static \
-	-DBUILD_SHARED_LIBS=OFF \
-	-DONNX_BUILD_PYTHON=OFF \
-	-DONNX_BUILD_TESTS=ON \
-	-DONNX_ML=ON \
-	-DONNX_USE_LITE_PROTO=OFF \
-	-DONNX_USE_PROTOBUF_SHARED_LIBS=ON
-
-%{__make} -C build-static
-%{__make} -C build-static test
-%endif
-
 %cmake -B build \
 	-DBUILD_SHARED_LIBS=ON \
 	-DONNX_BUILD_PYTHON=OFF \
-	-DONNX_BUILD_TESTS=OFF \
+	-DONNX_BUILD_TESTS=%{__ON_OFF tests} \
 	-DONNX_ML=ON \
 	-DONNX_USE_LITE_PROTO=OFF \
 	-DONNX_USE_PROTOBUF_SHARED_LIBS=ON
 
 %{__make} -C build
+
+%if %{with tests}
+%{__make} -C build test
+%endif
 
 %install
 rm -rf $RPM_BUILD_ROOT
