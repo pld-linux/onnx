@@ -1,0 +1,13 @@
+Give the shared libraries a soversion; upstream sets none (their wheels only
+ever link onnx statically). Debian's libonnx1 makes the same choice.
+
+--- onnx-1.23.0/CMakeLists.txt.orig	2026-09-18 20:19:41.000000000 +0200
++++ onnx-1.23.0/CMakeLists.txt	2026-09-20 20:43:17.230829154 +0200
+@@ -711,5 +711,7 @@
+   include(${ONNX_ROOT}/cmake/unittest.cmake)
+ endif()
+ 
++set_target_properties(onnx onnx_proto PROPERTIES VERSION ${ONNX_VERSION} SOVERSION 1)
++
+ include(cmake/summary.cmake)
+ onnx_print_configuration_summary()
