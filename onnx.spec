@@ -5,13 +5,13 @@
 Summary:	ONNX - Open Neural Network Exchange
 Summary(pl.UTF-8):	ONNX - Open Neural Network Exchange
 Name:		onnx
-Version:	1.23.0
+Version:	1.22.0
 Release:	1
 License:	Apache v2.0
 Group:		Libraries
 #Source0Download: https://github.com/onnx/onnx/releases
 Source0:	https://github.com/onnx/onnx/archive/v%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	f3083c6e2188b5885513d7af9980975c
+# Source0-md5:	bb6a698aa7666662cac675d15922fd33
 Patch0:		%{name}-soversion.patch
 URL:		https://onnx.ai/
 BuildRequires:	cmake >= 3.26
