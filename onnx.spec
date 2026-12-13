@@ -1,9 +1,10 @@
+# TODO: python interface (BR: nanobind)
 #
 # Conditional build:
 %bcond_without	tests	# C++ unit tests
 
-Summary:	ONNX - Open Neural Network Exchange
-Summary(pl.UTF-8):	ONNX - Open Neural Network Exchange
+Summary:	ONNX - Open Neural Network Exchange library
+Summary(pl.UTF-8):	ONNX - biblioteka Open Neural Network Exchange
 Name:		onnx
 Version:	1.22.0
 Release:	2
@@ -17,10 +18,10 @@ Patch1:		%{name}-default-visibility.patch
 URL:		https://onnx.ai/
 BuildRequires:	cmake >= 3.26
 BuildRequires:	libstdc++-devel >= 6:7
-BuildRequires:	protobuf
-BuildRequires:	protobuf-devel
+BuildRequires:	protobuf >= 4.25.1
+BuildRequires:	protobuf-devel >= 4.25.1
 BuildRequires:	python3 >= 1:3.9
-BuildRequires:	rpmbuild(macros) >= 1.605
+BuildRequires:	rpmbuild(macros) >= 2.047
 %if %{with tests}
 BuildRequires:	gtest-devel
 %endif
@@ -46,9 +47,9 @@ kształtów i narzędziem sprawdzającym.
 Summary:	Header files for ONNX library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki ONNX
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	libstdc++-devel >= 6:7
-Requires:	protobuf-devel
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	libstdc++-devel%{?_isa} >= 6:7
+Requires:	protobuf-devel%{?_isa} >= 4.25.1
 
 %description devel
 Header files for ONNX library.
